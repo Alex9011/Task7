@@ -9,6 +9,10 @@ class MessageBus {
     this.emitter.on(eventName, listener);
   }
 
+  unsubscribe(eventName, listener) {
+    this.emitter.off(eventName, listener);
+  }
+
   send(eventName, data) {
     this.emitter.emit(eventName, data);
   }
@@ -46,3 +50,9 @@ bus.send("message", { user: "Alice", text: "Hello everyone" });
 
 console.log("3) sending second event (multiple listeners react)");
 bus.send("message", { user: "Bob", text: "This is a bad idea" });
+
+console.log("4) unsubscribing one listener");
+bus.unsubscribe("message", checkBadWord);
+
+console.log("5) sending after unsubscribe");
+bus.send("message", { user: "Cara", text: "No problems here" });
