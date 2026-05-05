@@ -16,12 +16,33 @@ class MessageBus {
 
 const bus = new MessageBus();
 
+let messageCount = 0;
+
 function printMessage(data) {
   console.log("print:", data.user + ": " + data.text);
 }
 
+function countMessages() {
+  messageCount += 1;
+  console.log("count:", messageCount);
+}
+
+function checkBadWord(data) {
+  const badWord = "bad";
+  if (data.text.toLowerCase().includes(badWord)) {
+    console.log("check:", "bad word found");
+  } else {
+    console.log("check:", "clean");
+  }
+}
+
 console.log("1) subscribing listeners");
 bus.subscribe("message", printMessage);
+bus.subscribe("message", countMessages);
+bus.subscribe("message", checkBadWord);
 
-console.log("2) sending event");
+console.log("2) sending first event");
 bus.send("message", { user: "Alice", text: "Hello everyone" });
+
+console.log("3) sending second event (multiple listeners react)");
+bus.send("message", { user: "Bob", text: "This is a bad idea" });
